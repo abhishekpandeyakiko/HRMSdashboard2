@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRMS Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <div class="border-end" id="sidebar-wrapper">
+      <div class="sidebar-heading text-center py-4 primary-text fs-4 fw-bold text-uppercase border-bottom">
+        <i class="fas fa-user-tie me-2"></i>HRMS
+      </div>
+
+      <div class="list-group list-group-flush my-3">
+        <a href="#" class="list-group-item list-group-item-action bg-transparent active" id="nav-dashboard">
+          <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent" id="nav-employees">
+          <i class="fas fa-users me-2"></i>Employees
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent" id="nav-attendance">
+          <i class="fas fa-clipboard-check me-2"></i>Attendance
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent" id="nav-leaves">
+          <i class="fas fa-calendar-minus me-2"></i>Leave Requests
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent" id="nav-projects">
+          <i class="fas fa-project-diagram me-2"></i>Projects
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent" id="nav-profile">
+          <i class="fas fa-id-card me-2"></i>My Profile
+        </a>
+        <a href="#" class="list-group-item list-group-item-action bg-transparent" id="nav-settings">
+          <i class="fas fa-cog me-2"></i>Settings
+        </a>
+      </div>
+
+      <!-- Role Switcher for Demo -->
+      <div class="role-switcher px-3 mt-auto mb-4">
+        <small class="text-muted d-block mb-2">View As:</small>
+        <div class="btn-group w-100" role="group">
+          <input type="radio" class="btn-check" name="roleRadio" id="roleHR" autocomplete="off" checked>
+          <label class="btn btn-outline-primary btn-sm" for="roleHR">HR Admin</label>
+
+          <input type="radio" class="btn-check" name="roleRadio" id="roleUser" autocomplete="off">
+          <label class="btn btn-outline-secondary btn-sm" for="roleUser">User</label>
+        </div>
+      </div>
+    </div>
+    <!-- /#sidebar-wrapper -->
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4 py-3">
+        <div class="d-flex align-items-center">
+          <i class="fas fa-bars primary-text fs-4 me-3" id="menu-toggle"></i>
+          <h2 class="fs-4 m-0 fw-bold text-dark" id="page-title">Dashboard</h2>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-3">
+            <li class="nav-item">
+              <div class="input-group">
+                <input type="text" class="form-control border-light" placeholder="Search..."
+                  style="background: #f3f4f6;">
+                <button class="btn btn-outline-secondary" type="button"><i class="fas fa-search"></i></button>
+              </div>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link text-dark position-relative" href="#" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-bell"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  style="font-size: 0.5rem;">3</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="#">New policy update</a></li>
+                <li><a class="dropdown-item" href="#">Leave request approved</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="#">View all notifications</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-dark d-flex align-items-center gap-2" href="#"
+                id="navbarDropdown2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="profile-pic-sm">AD</div>
+                <span class="d-none d-md-block" id="header-username">Admin User</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="navbarDropdown2">
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="container-fluid px-4 py-4" id="main-content">
+        <!-- Content injected via JS -->
+      </div>
+    </div>
+  </div>
+  <!-- /#wrapper -->
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Main Module Script -->
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
